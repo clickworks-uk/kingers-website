@@ -1,5 +1,39 @@
 @import "tailwindcss";
 
+/* DIN — self-hosted, the whole site's typeface. The logo is artwork, not type. */
+@font-face {
+  font-family: "DIN";
+  src: url("/fonts/din-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DIN";
+  src: url("/fonts/din-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DIN";
+  src: url("/fonts/din-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DIN";
+  src: url("/fonts/din-900.woff2") format("woff2");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+
 @theme {
   --color-ink: #0a0a0a;
   --color-carbon: #141414;
@@ -9,8 +43,8 @@
   --color-crimson: #c8102e;
   --color-crimson-deep: #9c0c24;
 
-  --font-display: "Syncopate", "Montserrat", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display: "DIN", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DIN", ui-sans-serif, system-ui, -apple-system, sans-serif;
 
   --radius-none: 0px;
 }
@@ -55,7 +89,7 @@
 
 /* Design-system primitives — declared as real utilities so they compose with @apply */
 @utility display {
-  @apply font-display font-bold uppercase leading-[0.95];
+  @apply font-display font-black uppercase leading-[0.95];
   letter-spacing: 0.06em;
 }
 

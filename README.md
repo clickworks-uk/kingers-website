@@ -12,6 +12,7 @@ No rounded corners anywhere, and every section fades in on scroll.
 
 - **Vite** + **React 19**
 - **Tailwind CSS v4** (`@tailwindcss/vite`, theme tokens in `src/index.css`)
+- **DIN**, self-hosted from `public/fonts` — see the licence note below
 - **lucide-react** for icons
 - **oxlint** for linting
 
@@ -76,6 +77,17 @@ src/
   `src/data/content.js`.
 - **Links.** "Shop", footer links and "View Specs" all point at the enquiry section
   until real pages exist.
+
+## Typeface
+
+The whole site is set in DIN, self-hosted as woff2 in `public/fonts` and declared
+at the top of `src/index.css` (400 / 500 / 700 / 900). The logo is artwork, not
+live type, so it is unaffected.
+
+**Licence:** the supplied files came from fontlot.com marked *"Free for Personal
+Use"*. FF DIN is a commercial Monotype typeface, so a web licence is needed before
+this goes live commercially. Swapping in licensed woff2 files under the same four
+names in `public/fonts` requires no code change.
 
 ## Brand assets
 
