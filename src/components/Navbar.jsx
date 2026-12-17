@@ -42,7 +42,9 @@ export default function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="site-menu"
-              className="group flex items-center gap-3.5 py-2 text-white transition-colors duration-300 hover:text-crimson"
+              className={`group flex items-center gap-3.5 py-2 transition-colors duration-300 hover:text-crimson ${
+                open ? 'text-ink' : 'text-white'
+              }`}
             >
               {open ? (
                 <X className="size-6" strokeWidth={1.5} />
@@ -60,7 +62,9 @@ export default function Navbar() {
             href="#top"
             aria-label="Kingers W126 — home"
             onClick={() => setOpen(false)}
-            className="justify-self-center transition-opacity duration-300 hover:opacity-70"
+            className={`justify-self-center transition-opacity duration-300 hover:opacity-70 ${
+              open ? 'hidden lg:block' : 'block'
+            }`}
           >
             <Logo
               className={`transition-all duration-500 ${
@@ -70,7 +74,11 @@ export default function Navbar() {
           </a>
 
           {/* Right — the two things that actually reach them */}
-          <div className="flex items-center justify-end gap-5 sm:gap-7">
+          <div
+            className={`items-center justify-end gap-5 sm:gap-7 ${
+              open ? 'hidden lg:flex' : 'flex'
+            }`}
+          >
             <a
               href={business.instagramHref}
               target="_blank"
@@ -92,68 +100,76 @@ export default function Navbar() {
         </nav>
       </header>
 
-      {/* Full-screen menu */}
+      {/* Scrim — the page stays visible behind the panel */}
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={() => setOpen(false)}
+        className={`fixed inset-0 z-30 bg-ink/60 transition-opacity duration-500 ${
+          open ? 'opacity-100' : 'pointer-events-none opacity-0'
+        }`}
+      />
+
+      {/* Menu panel */}
       <div
         id="site-menu"
         aria-hidden={!open}
-        className={`fixed inset-0 z-40 bg-ink transition-all duration-500 ease-out ${
-          open ? 'visible opacity-100' : 'invisible opacity-0'
+        className={`fixed inset-y-0 left-0 z-40 flex w-[min(88vw,26rem)] flex-col bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+          open ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className="flex h-full flex-col justify-between px-5 pb-10 pt-28 sm:px-8 sm:pb-12 sm:pt-32">
-          <ul className="mx-auto w-full max-w-[1800px] border-t border-white/10">
+        <nav aria-label="Menu" className="flex-1 overflow-y-auto px-8 pt-28 sm:px-10 sm:pt-32">
+          <ul>
             {navLinks.map((link, i) => (
-              <li key={link.href} className="border-b border-white/10">
+              <li key={link.href}>
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  style={{ transitionDelay: open ? `${120 + i * 55}ms` : '0ms' }}
-                  className={`group flex items-baseline gap-5 py-4 transition-all duration-500 ease-out sm:gap-8 sm:py-6 ${
-                    open ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+                  tabIndex={open ? 0 : -1}
+                  style={{ transitionDelay: open ? `${160 + i * 45}ms` : '0ms' }}
+                  className={`group flex items-center justify-between py-3.5 font-display text-base font-black uppercase tracking-[0.12em] text-ink transition-all duration-500 ease-out hover:text-crimson sm:text-lg ${
+                    open ? 'translate-x-0 opacity-100' : '-translate-x-3 opacity-0'
                   }`}
                 >
-                  <span className="label w-6 text-white/30">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="display text-[clamp(1.5rem,5vw,3.5rem)] text-white transition-colors duration-300 group-hover:text-crimson">
-                    {link.label}
-                  </span>
+                  {link.label}
                   <ArrowUpRight
-                    className="ml-auto size-5 self-center text-white/25 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-crimson"
-                    strokeWidth={1.5}
+                    className="size-4 text-ink/20 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-crimson"
+                    strokeWidth={1.75}
                   />
                 </a>
               </li>
             ))}
           </ul>
+        </nav>
 
-          <div className="mx-auto flex w-full max-w-[1800px] flex-col gap-5 border-t border-white/10 pt-8 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="label text-white/40">Call the Workshop</p>
-              <a
-                href={business.phoneHref}
-                className="display mt-3 block text-[clamp(1.1rem,2.6vw,1.75rem)] text-white transition-colors duration-300 hover:text-crimson"
-              >
-                {business.phoneDisplay}
-              </a>
-            </div>
-            <div className="flex flex-col gap-2 sm:items-end">
-              <a
-                href={business.instagramHref}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="label flex items-center gap-2.5 text-silver transition-colors duration-300 hover:text-crimson"
-              >
-                <InstagramMark className="size-4" />
-                {business.instagram}
-              </a>
-              <p className="label text-white/40">
-                {business.city} — by arrangement
-              </p>
-            </div>
+        {/* Pinned to the foot of the panel */}
+        <div className="border-t border-ink/10 px-8 py-8 sm:px-10">
+          <p className="label text-ink/40">Call the Workshop</p>
+          <a
+            href={business.phoneHref}
+            tabIndex={open ? 0 : -1}
+            className="display mt-3 block text-lg text-ink transition-colors duration-300 hover:text-crimson sm:text-xl"
+          >
+            {business.phoneDisplay}
+          </a>
+
+          <div className="mt-6 flex items-center justify-between">
+            <a
+              href={business.instagramHref}
+              target="_blank"
+              rel="noreferrer noopener"
+              tabIndex={open ? 0 : -1}
+              className="label flex items-center gap-2.5 text-ink/60 transition-colors duration-300 hover:text-crimson"
+            >
+              <InstagramMark className="size-4" />
+              {business.instagram}
+            </a>
+            <span className="label text-ink/40">{business.city}</span>
           </div>
         </div>
       </div>
+
     </>
   )
 }
