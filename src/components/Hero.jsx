@@ -1,4 +1,3 @@
-import { ArrowDown, Phone } from 'lucide-react'
 import Figure from './Figure'
 import { images, business, navLinks } from '../data/content'
 
@@ -8,7 +7,7 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="grain relative flex min-h-[100svh] flex-col justify-end overflow-hidden"
+      className="grain relative flex min-h-[100svh] flex-col overflow-hidden"
     >
       <Figure
         src={images.hero}
@@ -21,57 +20,57 @@ export default function Hero() {
       />
 
       {/* Grading: crush the top and bottom, keep a lit band through the middle */}
-      <div className="absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-ink via-ink/75 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink via-ink/55 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/25 to-transparent" />
-      <div className="absolute inset-0 bg-[radial-gradient(130%_90%_at_50%_45%,transparent_0%,rgba(10,10,10,0.55)_100%)]" />
+      <div className="absolute inset-0 bg-ink/35" />
+      <div className="absolute inset-x-0 top-0 h-3/5 bg-gradient-to-b from-ink via-ink/70 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_48%,rgba(10,10,10,0.25)_0%,rgba(10,10,10,0.72)_100%)]" />
 
-      <div className="relative mx-auto w-full max-w-[1800px] px-6 pb-16 pt-36 sm:px-10 sm:pb-20 lg:pb-28">
-        <p className="eyebrow reveal is-visible">
-          {business.city} — Mercedes-Benz W126 Specialists
-        </p>
+      {/* Centred billing */}
+      <div className="relative flex flex-1 items-center justify-center px-6 pb-16 pt-36 sm:px-10">
+        <div className="flex w-full max-w-4xl flex-col items-center text-center">
+          <p className="eyebrow reveal is-visible">
+            {business.city} — Mercedes-Benz W126 Specialists
+          </p>
 
-        <h1 className="display mt-7 max-w-5xl text-[clamp(2rem,7.4vw,5.75rem)] text-white">
-          We Only Deal
-          <span className="block text-white/95">With W126</span>
-        </h1>
+          <h1 className="display mt-7 text-[clamp(1.9rem,6.4vw,5rem)] text-white">
+            We Only Deal With W126
+          </h1>
 
-        <div className="mt-8 h-px w-24 bg-crimson sm:mt-10" />
+          <div className="mt-8 h-px w-20 bg-crimson" />
 
-        <p className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-silver sm:text-lg">
-          Workshop, parts and full overhauls for the SE, SEL and SEC. Nothing
-          else comes through the door.
-        </p>
+          <p className="mt-7 max-w-xl text-pretty text-base leading-relaxed text-silver sm:text-lg">
+            Workshop, parts and full overhauls for the SE, SEL and SEC. Nothing
+            else comes through the door.
+          </p>
 
-        <div className="mt-10 flex flex-col gap-3 sm:mt-12 sm:flex-row sm:gap-4">
-          <a href={business.phoneHref} className="btn-solid">
-            <Phone className="size-3.5" strokeWidth={2} />
-            {business.phoneDisplay}
-          </a>
-          <a href="#parts" className="btn-outline">
-            Parts Enquiry
-          </a>
+          <div className="mt-10 flex w-full flex-col items-center justify-center gap-3 sm:w-auto sm:flex-row sm:gap-4">
+            <a href={business.phoneHref} className="btn-solid w-full px-10 sm:w-auto">
+              {business.phoneDisplay}
+            </a>
+            <a href="#parts" className="btn-outline w-full px-10 sm:w-auto">
+              Parts Enquiry
+            </a>
+          </div>
         </div>
       </div>
 
-      {/* Category row — primary navigation stays visible under the hero */}
-      <div className="relative mt-10 w-full border-t border-white/10">
-        <ul className="mx-auto grid max-w-[1800px] grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
+      {/* Category row, on white beneath the hero */}
+      <div className="relative bg-white">
+        <ul className="mx-auto grid max-w-[1800px] grid-cols-2 px-6 py-6 sm:px-10 lg:grid-cols-4 lg:py-7">
           {heroLinks.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} className="text-center">
               <a
                 href={link.href}
-                className="group flex items-center justify-between bg-ink/70 px-5 py-5 backdrop-blur-sm transition-colors duration-500 hover:bg-crimson sm:px-8 sm:py-7"
+                className="label block px-2 py-2.5 text-ink transition-colors duration-300 hover:text-crimson"
               >
-                <span className="label text-white">{link.label}</span>
-                <ArrowDown
-                  className="size-4 text-white/35 transition-all duration-300 group-hover:translate-y-1 group-hover:text-white"
-                  strokeWidth={1.5}
-                />
+                {link.label}
               </a>
             </li>
           ))}
         </ul>
+        <div className="mx-auto max-w-[1800px] px-6 sm:px-10">
+          <div className="h-px w-full bg-ink/10" />
+        </div>
       </div>
     </section>
   )

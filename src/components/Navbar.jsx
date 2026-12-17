@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, Phone, ArrowUpRight } from 'lucide-react'
+import { Menu, X, Plus } from 'lucide-react'
 import Logo from './Logo'
-import { InstagramMark } from './SocialIcons'
 import { navLinks, business } from '../data/content'
 import { useScrolled } from '../hooks/useScrolled'
 
@@ -42,7 +41,7 @@ export default function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="site-menu"
-              className={`group flex items-center gap-3.5 py-2 transition-colors duration-300 hover:text-crimson ${
+              className={`group flex items-center py-2 transition-colors duration-300 hover:text-crimson ${
                 open ? 'text-ink' : 'text-white'
               }`}
             >
@@ -51,9 +50,6 @@ export default function Navbar() {
               ) : (
                 <Menu className="size-6" strokeWidth={1.5} />
               )}
-              <span className="label hidden sm:block">
-                {open ? 'Close' : 'Menu'}
-              </span>
             </button>
           </div>
 
@@ -73,30 +69,9 @@ export default function Navbar() {
             />
           </a>
 
-          {/* Right — the two things that actually reach them */}
-          <div
-            className={`items-center justify-end gap-5 sm:gap-7 ${
-              open ? 'hidden lg:flex' : 'flex'
-            }`}
-          >
-            <a
-              href={business.instagramHref}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label={`Instagram — ${business.instagram}`}
-              className="text-white transition-colors duration-300 hover:text-crimson"
-            >
-              <InstagramMark className="size-5" />
-            </a>
-            <a
-              href={business.phoneHref}
-              className="label flex items-center gap-2.5 text-white transition-colors duration-300 hover:text-crimson"
-              aria-label={`Call ${business.phoneDisplay}`}
-            >
-              <Phone className="size-5 lg:size-4" strokeWidth={1.75} />
-              <span className="hidden lg:block">{business.phoneDisplay}</span>
-            </a>
-          </div>
+          {/* Right — intentionally empty, so the wordmark holds the centre */}
+          <div aria-hidden="true" />
+
         </nav>
       </header>
 
@@ -133,9 +108,9 @@ export default function Navbar() {
                   }`}
                 >
                   {link.label}
-                  <ArrowUpRight
-                    className="size-4 text-ink/20 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-crimson"
-                    strokeWidth={1.75}
+                  <Plus
+                    className="size-4 text-ink/30 transition-colors duration-300 group-hover:text-crimson"
+                    strokeWidth={2}
                   />
                 </a>
               </li>
@@ -160,9 +135,8 @@ export default function Navbar() {
               target="_blank"
               rel="noreferrer noopener"
               tabIndex={open ? 0 : -1}
-              className="label flex items-center gap-2.5 text-ink/60 transition-colors duration-300 hover:text-crimson"
+              className="label text-ink/60 transition-colors duration-300 hover:text-crimson"
             >
-              <InstagramMark className="size-4" />
               {business.instagram}
             </a>
             <span className="label text-ink/40">{business.city}</span>
