@@ -54,7 +54,8 @@ src/
   hooks/useReveal.js      one IntersectionObserver for every .reveal element
   hooks/useScrolled.js    drives the transparent → solid nav transition
   components/
-    Navbar.jsx            sticky nav, click-to-call CTA, mobile drawer
+    Navbar.jsx            hamburger left, centred logo, call + Instagram right;
+                          full-screen menu at every width
     Hero.jsx              100svh hero with layered scrims
     Lineup.jsx            "The Range" — SEC, SEL and SE cards
     Services.jsx          workshop / parts / overhaul split rows

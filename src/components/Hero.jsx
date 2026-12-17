@@ -1,6 +1,8 @@
 import { ArrowDown, Phone } from 'lucide-react'
 import Figure from './Figure'
-import { images, business } from '../data/content'
+import { images, business, navLinks } from '../data/content'
+
+const heroLinks = navLinks.filter((l) => l.href !== '#about')
 
 export default function Hero() {
   return (
@@ -52,17 +54,24 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="relative mx-auto w-full max-w-[1800px] px-6 pb-8 sm:px-10">
-        <div className="flex items-center justify-between border-t border-white/10 pt-6">
-          <span className="label flex items-center gap-3 text-silver">
-            <ArrowDown className="size-3.5 animate-bounce" strokeWidth={1.75} />
-            Scroll
-          </span>
-          <span className="label hidden text-silver sm:block">
-            SE · SEL · SEC — 1979 to 1991
-          </span>
-          <span className="label text-silver">{business.city}</span>
-        </div>
+      {/* Category row — primary navigation stays visible under the hero */}
+      <div className="relative mt-10 w-full border-t border-white/10">
+        <ul className="mx-auto grid max-w-[1800px] grid-cols-2 gap-px bg-white/10 lg:grid-cols-4">
+          {heroLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className="group flex items-center justify-between bg-ink/70 px-5 py-5 backdrop-blur-sm transition-colors duration-500 hover:bg-crimson sm:px-8 sm:py-7"
+              >
+                <span className="label text-white">{link.label}</span>
+                <ArrowDown
+                  className="size-4 text-white/35 transition-all duration-300 group-hover:translate-y-1 group-hover:text-white"
+                  strokeWidth={1.5}
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
