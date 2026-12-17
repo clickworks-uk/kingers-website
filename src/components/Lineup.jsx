@@ -1,23 +1,23 @@
 import { ArrowUpRight } from 'lucide-react'
 import Figure from './Figure'
 import SectionHeading from './SectionHeading'
-import { builds, images } from '../data/content'
+import { range, images } from '../data/content'
 
 export default function Lineup() {
   return (
-    <section id="builds" className="relative bg-ink py-24 sm:py-28 lg:py-36">
+    <section id="workshop" className="relative bg-ink py-24 sm:py-28 lg:py-36">
       <div className="mx-auto max-w-[1800px] px-6 sm:px-10">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <SectionHeading
-            eyebrow="The Lineup"
-            title="Signature Builds"
-            lede="Three chassis, three philosophies. Each commission is numbered, documented and delivered with its full engineering file."
+            eyebrow="The Range"
+            title="Every W126 We Touch"
+            lede="Saloon, long wheelbase and coupé — in for a service, a full overhaul, or stripped for the parts that keep the others running."
           />
           <a
             href="#contact"
             className="reveal label group hidden items-center gap-3 text-silver transition-colors duration-300 hover:text-white lg:inline-flex"
           >
-            All Commissions
+            Call the Workshop
             <ArrowUpRight
               className="size-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
               strokeWidth={1.75}
@@ -26,7 +26,7 @@ export default function Lineup() {
         </div>
 
         <div className="mt-14 grid gap-px bg-white/10 sm:mt-16 lg:mt-20 lg:grid-cols-3">
-          {builds.map((build, i) => (
+          {range.map((build, i) => (
             <article
               key={build.name}
               className="reveal group relative bg-ink"
@@ -35,8 +35,8 @@ export default function Lineup() {
               <a href="#contact" className="block focus:outline-none">
                 <div className="relative">
                   <Figure
-                    src={images.builds[build.image]}
-                    alt={`${build.name} — modified Mercedes-Benz ${build.chassis}`}
+                    src={images.range[build.image]}
+                    alt={`Mercedes-Benz ${build.chassis} ${build.name}`}
                     className="aspect-4/5 w-full"
                     sizes="(min-width: 1024px) 33vw, 100vw"
                     overlay="bg-gradient-to-t from-ink via-ink/35 to-transparent transition-opacity duration-700 group-hover:opacity-80"
@@ -63,7 +63,7 @@ export default function Lineup() {
                         {build.note}
                       </p>
                       <span className="btn-outline mt-6 px-6 py-3.5 lg:pointer-events-auto">
-                        View Specs
+                        Enquire
                         <ArrowUpRight className="size-3.5" strokeWidth={1.75} />
                       </span>
                     </div>

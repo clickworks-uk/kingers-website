@@ -1,33 +1,32 @@
-import { Gauge, Wind, Armchair, ArrowUpRight } from 'lucide-react'
+import { Wrench, Package, Armchair, ArrowUpRight } from 'lucide-react'
 import Figure from './Figure'
-import { services, images } from '../data/content'
+import { work, images } from '../data/content'
 
-const icons = [Gauge, Wind, Armchair]
+const icons = [Wrench, Package, Armchair]
 
 export default function Services() {
   return (
-    <section id="bespoke" className="relative bg-carbon">
+    <section id="services" className="relative bg-carbon">
       {/* Section intro */}
       <div className="mx-auto max-w-[1800px] px-6 py-24 sm:px-10 sm:py-28 lg:py-32">
         <div className="reveal grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="eyebrow">Engineering & Bespoke</p>
+            <p className="eyebrow">What We Do</p>
             <h2 className="display mt-5 text-[clamp(1.6rem,4.6vw,3.25rem)] text-balance">
-              Built to Order,
-              <span className="block text-silver">Not to Catalogue</span>
+              One Model,
+              <span className="block text-silver">Done Properly</span>
             </h2>
           </div>
           <p className="max-w-md text-pretty text-sm font-light leading-relaxed text-silver sm:text-base lg:col-span-5">
-            Three disciplines under one roof — powertrain, composite and trim.
-            Nothing is outsourced, and nothing leaves the workshop until it has
-            been signed off on the ramp.
+            Repairs and servicing, a yard full of W126 parts, and the full
+            overhauls in between. Customers travel for it, and wait for it.
           </p>
         </div>
       </div>
 
       {/* Alternating 50/50 rows */}
       <div className="flex flex-col">
-        {services.map((service, i) => {
+        {work.map((service, i) => {
           const Icon = icons[i % icons.length]
           const flipped = i % 2 === 1
 
@@ -37,12 +36,12 @@ export default function Services() {
               className="group grid border-t border-white/10 lg:grid-cols-2"
             >
               <Figure
-                src={images.services[service.image]}
+                src={images.work[service.image]}
                 alt={service.title}
                 className={`aspect-16/11 w-full lg:aspect-auto lg:min-h-[32rem] ${
                   flipped ? 'lg:order-2' : ''
                 }`}
-                tone={service.image === 'interior' ? 'heavy' : 'default'}
+                tone={service.image === 'overhaul' ? 'flat' : 'default'}
                 sizes="(min-width: 1024px) 50vw, 100vw"
                 overlay="bg-gradient-to-t from-ink/70 via-ink/10 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:via-ink/10 lg:to-ink/60"
               />
@@ -84,7 +83,7 @@ export default function Services() {
                   href="#contact"
                   className="label mt-10 inline-flex items-center gap-3 self-start border-b border-white/25 pb-2 text-white transition-colors duration-300 hover:border-crimson hover:text-crimson"
                 >
-                  Discuss This Service
+                  Talk to Us
                   <ArrowUpRight className="size-3.5" strokeWidth={1.75} />
                 </a>
               </div>

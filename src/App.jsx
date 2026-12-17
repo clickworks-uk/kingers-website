@@ -4,6 +4,7 @@ import Lineup from './components/Lineup'
 import Services from './components/Services'
 import StatBar from './components/StatBar'
 import Shop from './components/Shop'
+import CarsForSale from './components/CarsForSale'
 import Heritage from './components/Heritage'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
@@ -21,6 +22,7 @@ export default function App() {
         <Services />
         <StatBar />
         <Shop />
+        <CarsForSale />
         <Heritage />
         <Contact />
       </main>

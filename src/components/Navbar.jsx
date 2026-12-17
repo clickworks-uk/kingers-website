@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, ArrowUpRight } from 'lucide-react'
+import { Menu, X, Phone } from 'lucide-react'
 import Logo from './Logo'
-import { navLinks } from '../data/content'
+import { navLinks, business } from '../data/content'
 import { useScrolled } from '../hooks/useScrolled'
 
 export default function Navbar() {
@@ -32,7 +32,7 @@ export default function Navbar() {
         {/* Wordmark */}
         <a
           href="#top"
-          aria-label="Kingers W126 Club — home"
+          aria-label="Kingers W126 — home"
           className="transition-opacity duration-300 hover:opacity-70"
         >
           <Logo className={`transition-all duration-500 ${scrolled ? 'h-7 sm:h-8' : 'h-8 sm:h-10'}`} />
@@ -55,9 +55,12 @@ export default function Navbar() {
 
         {/* Right cluster */}
         <div className="flex items-center gap-3">
-          <a href="#contact" className="btn-ghost hidden px-5 py-3 sm:inline-flex lg:px-6">
-            Inquire
-            <ArrowUpRight className="size-3.5" strokeWidth={1.75} />
+          <a
+            href={business.phoneHref}
+            className="btn-ghost hidden px-5 py-3 sm:inline-flex lg:px-6"
+          >
+            <Phone className="size-3.5" strokeWidth={2} />
+            {business.phoneDisplay}
           </a>
           <button
             type="button"
@@ -90,18 +93,14 @@ export default function Navbar() {
                 className="flex items-center justify-between py-5 font-display text-sm font-bold uppercase tracking-[0.18em] text-white transition-colors duration-300 hover:text-crimson"
               >
                 {link.label}
-                <ArrowUpRight className="size-4 text-silver" strokeWidth={1.5} />
               </a>
             </li>
           ))}
         </ul>
         <div className="px-6 pb-8 pt-4 sm:px-10">
-          <a
-            href="#contact"
-            onClick={() => setOpen(false)}
-            className="btn-solid w-full"
-          >
-            Inquire
+          <a href={business.phoneHref} className="btn-solid w-full">
+            <Phone className="size-3.5" strokeWidth={2} />
+            {business.phoneDisplay}
           </a>
         </div>
       </div>
