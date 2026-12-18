@@ -72,15 +72,14 @@ src/
 ## Differences from the mock
 
 - **Logo.** The mock shows a three-pointed-star lockup with a serif wordmark.
-  The site uses the crown lockup the client supplied, since that is the artwork
-  we hold — and a Mercedes-Benz star carries trademark considerations for a
-  club. Swap `public/kingers-logo.png` if they have the other mark.
+  The client confirmed the crown lockup they supplied is the one to use, so
+  that is what the site carries throughout.
 - **Headings** are set in DIN, per the client's instruction that everything but
-  the logo use it. The mock's headings are a serif; adding one would mean a
-  second licensed family.
+  the logo use it. The mock's headings are a serif; the client confirmed DIN.
 - **Events** in the mock carry specific dates (12 Apr, 24 May, 14 Jun). None
-  were evidenced, so each entry renders "TBC" until the club supplies real
-  dates — set `date: { day, month }` in `events` in `src/data/content.js`.
+  were evidenced and the client asked for dates to come out, so the section
+  lists the kinds of meets the club runs and points at Instagram, where dates
+  are announced. Entries live in `events` in `src/data/content.js`.
 - **Facebook and YouTube** icons point at the club Instagram, as no accounts on
   those platforms were found.
 

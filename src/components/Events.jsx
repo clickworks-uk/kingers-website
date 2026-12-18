@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, CalendarDays } from 'lucide-react'
 import Figure from './Figure'
 import { events, images, business } from '../data/content'
 
@@ -23,8 +23,8 @@ export default function Events() {
             Club Meets & Events
           </h2>
           <p className="mt-6 max-w-sm text-pretty text-sm leading-relaxed text-silver sm:text-base">
-            Meets, shows and club gatherings across the West Midlands. Dates go
-            out on Instagram first.
+            Meets, shows and club gatherings across the West Midlands. Dates
+            are announced on Instagram.
           </p>
           <a
             href={business.clubInstagramHref}
@@ -43,15 +43,9 @@ export default function Events() {
               key={event.title}
               className="card flex items-center gap-5 p-5 sm:gap-7 sm:p-6"
             >
-              {/* No invented dates — these read TBC until the club confirms */}
-              <div className="flex size-16 shrink-0 flex-col items-center justify-center rounded-lg border border-steel bg-ink/70 text-center">
-                <span className="font-display text-sm font-black text-azure-bright">
-                  {event.date ? event.date.day : 'TBC'}
-                </span>
-                <span className="mt-0.5 font-sans text-[9px] uppercase tracking-[0.18em] text-silver">
-                  {event.date ? event.date.month : 'Date'}
-                </span>
-              </div>
+              <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-azure/50 bg-azure/10 text-azure-bright">
+                <CalendarDays className="size-5" strokeWidth={1.5} />
+              </span>
 
               <div className="min-w-0 flex-1">
                 <h3 className="font-sans text-sm font-medium text-white">
@@ -66,7 +60,7 @@ export default function Events() {
                 rel="noreferrer noopener"
                 className="hidden shrink-0 items-center gap-2 font-sans text-[12px] text-azure-bright transition-colors duration-300 hover:text-white sm:flex"
               >
-                Details
+                Follow
                 <ArrowRight className="size-3.5" strokeWidth={2} />
               </a>
             </li>

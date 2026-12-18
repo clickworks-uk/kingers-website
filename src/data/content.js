@@ -125,14 +125,11 @@ export const about = {
   quote: 'We only deal with W126.',
 }
 
-/**
- * Event dates are NOT confirmed — the research found none. These render as
- * "Date TBC" until the client supplies real ones.
- */
+/** What the club runs. Dates go out on Instagram, so none are listed here. */
 export const events = [
-  { title: 'Club Meet', place: 'West Midlands', date: null },
-  { title: 'Classic Car Show', place: 'To be announced', date: null },
-  { title: 'Annual Gathering', place: 'West Midlands', date: null },
+  { title: 'Club Meets', place: 'Across the West Midlands' },
+  { title: 'Classic Car Shows', place: 'Club stand at regional shows' },
+  { title: 'Annual Gathering', place: 'One day, every W126 welcome' },
 ]
 
 export const partsCategories = [
