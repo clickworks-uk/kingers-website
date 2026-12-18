@@ -1,15 +1,12 @@
 /**
  * All site copy lives here.
  *
- * Sourced from the client research of 17 Dec 2026 (Instagram @kingers_w126_
- * and a public parts listing). Anything not evidenced there is deliberately
- * absent rather than invented — see "Still to confirm" in the README.
+ * Business facts come from the client research of 17 Dec 2026 (Instagram
+ * @kingers_w126_ and a public parts listing). Structure follows the client's
+ * design mock. Anything neither source evidenced is marked in the README
+ * rather than invented.
  */
 
-/**
- * Unsplash placeholders. Swap `id` for the client's own photography —
- * every image on the site is referenced from this file.
- */
 const unsplash = (id, w = 1600, h) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}${
     h ? `&h=${h}` : ''
@@ -17,24 +14,27 @@ const unsplash = (id, w = 1600, h) =>
 
 export const images = {
   hero: unsplash('photo-1617814076367-b759c7d7e738', 2400, 1400),
-  range: {
-    sec: unsplash('photo-1583267746897-2cf415887172', 1200, 1500),
-    sel: unsplash('photo-1555652736-e92021d28a10', 1200, 1500),
-    se: unsplash('photo-1607603750909-408e193868c7', 1200, 1500),
-  },
-  work: {
-    workshop: unsplash('photo-1619642751034-765dfdf7c58e', 1600, 1200),
-    parts: unsplash('photo-1530046339160-ce3e530c7d2f', 1600, 1200),
-    overhaul: unsplash('photo-1580273916550-e323be2ae537', 1600, 1200),
-  },
-  chassis: unsplash('photo-1485291571150-772bcfc10da5', 2400, 1100),
-  contact: unsplash('photo-1449965408869-eaa3f722e40d', 1600, 1200),
+  aboutDetail: unsplash('photo-1583267746897-2cf415887172', 1200, 1400),
+  aboutStar: unsplash('photo-1606664515524-ed2f786a0bd6', 1200, 900),
+  events: unsplash('photo-1485291571150-772bcfc10da5', 1600, 1200),
+  contact: unsplash('photo-1530046339160-ce3e530c7d2f', 1600, 1200),
+  gallery: [
+    unsplash('photo-1555652736-e92021d28a10', 900, 700),
+    unsplash('photo-1607603750909-408e193868c7', 900, 700),
+    unsplash('photo-1449965408869-eaa3f722e40d', 900, 700),
+    unsplash('photo-1580273916550-e323be2ae537', 900, 700),
+    unsplash('photo-1619642751034-765dfdf7c58e', 900, 700),
+    unsplash('photo-1530046339160-ce3e530c7d2f', 900, 700),
+  ],
 }
 
 export const business = {
-  name: 'Kingers W126',
-  phoneDisplay: '07500 462000',
+  name: 'Kingers W126 Club',
+  tagline: 'Enthusiasts & Specialists',
+  region: 'West Midlands',
+  phoneDisplay: '07500 462 000',
   phoneHref: 'tel:+447500462000',
+  email: 'info@kingersw126club.co.uk',
   city: 'Birmingham',
   instagram: '@kingers_w126_',
   instagramHref: 'https://www.instagram.com/kingers_w126_/',
@@ -43,119 +43,101 @@ export const business = {
 }
 
 export const navLinks = [
-  { label: 'Workshop', href: '#workshop' },
-  { label: 'Parts', href: '#parts' },
-  { label: 'Cars', href: '#cars' },
+  { label: 'Home', href: '#top' },
   { label: 'About', href: '#about' },
+  { label: 'Services', href: '#services' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Events', href: '#events' },
+  { label: 'Parts', href: '#parts' },
   { label: 'Contact', href: '#contact' },
 ]
 
-/** The W126 range — what comes through the door. */
-export const range = [
+/** The five-up strip beneath the hero. */
+export const features = [
   {
-    code: '01',
-    name: 'SEC Coupé',
-    chassis: 'C126',
-    spec: '380 · 420 · 500 · 560 SEC',
-    note: 'The flagship coupé. Trim, mouldings and interiors are the hard part — we hold them.',
-    image: 'sec',
+    icon: 'community',
+    title: 'Meet the Community',
+    body: 'Join a group of W126 owners and enthusiasts across the Midlands.',
   },
   {
-    code: '02',
-    name: 'SEL Long Wheelbase',
-    chassis: 'V126',
-    spec: '280 · 300 · 420 · 500 · 560 SEL',
-    note: 'Rear curtains, tables and door cards included. Complete cars come up for sale here too.',
-    image: 'sel',
+    icon: 'support',
+    title: 'Expert Support',
+    body: 'Advice from people who work on these cars every day.',
   },
   {
-    code: '03',
-    name: 'SE Saloon',
-    chassis: 'W126',
-    spec: '260 · 280 · 300 · 380 · 420 · 500 SE',
-    note: 'Daily-driven survivors through to full colour-change overhauls.',
-    image: 'se',
-  },
-]
-
-/** The three sides of the business. */
-export const work = [
-  {
-    index: '01',
-    title: 'The Workshop',
-    lede: 'Your car treated as our own.',
-    body: 'Diagnostics and repair on hard starting, rough running, electrical faults and leaks. Servicing from routine through to major, MOT work, sunroof repair and replacement, suspension and lowering, lights and general fitting. Jobs are often booked weeks ahead.',
-    items: ['Repairs & Fault-Finding', 'Servicing & MOT', 'Sunroof Repair', 'Suspension & Lowering'],
-    image: 'workshop',
+    icon: 'parts',
+    title: 'Parts & Repairs',
+    body: 'Used parts from every model, and a workshop that fits them.',
   },
   {
-    index: '02',
-    title: 'Parts & Breaking',
-    lede: 'Breaking every W126 — SE, SEL and SEC.',
-    body: 'A large stock of used parts: engines, electrics, complete interiors, body panels and the trim nobody else keeps — mouldings, boomerang trim, side repeaters, air filter caps. Penta and Lorinser wheels sourced and fitted. Parts posted out across the UK.',
-    items: ['Engines & Electrics', 'Interiors', 'Body Panels & Trim', 'Penta & Lorinser Wheels'],
-    image: 'parts',
+    icon: 'events',
+    title: 'Meets & Shows',
+    body: 'Local meets, shows and club gatherings through the year.',
   },
   {
-    index: '03',
-    title: 'Interiors & Full Overhaul',
-    lede: 'Velour in, leather out — or the whole car at once.',
-    body: 'Interior changes and complete swaps, door panels, rear curtains and glass replacement. Outside: colour-coded bumpers, mouldings, side skirts and mirror covers, vinyl roof removal, chrome to gold, painted inserts, full colour change and complete overhaul.',
-    items: ['Leather Re-Trims', 'Colour-Coding', 'Chrome to Gold', 'Full Colour Change'],
-    image: 'overhaul',
+    icon: 'benefits',
+    title: 'One Model Only',
+    body: 'W126 and nothing else — SE, SEL and SEC.',
   },
 ]
 
-export const stats = [
-  { value: 'W126', label: 'Only — Nothing Else' },
-  { value: 'All Models', label: 'SE · SEL · SEC Breaking' },
-  { value: 'UK-Wide', label: 'Parts Posted Out' },
-  { value: 'Birmingham', label: 'Workshop & Collection' },
+/** "What We Offer" — six cards, all evidenced by the research. */
+export const services = [
+  {
+    icon: 'wrench',
+    title: 'Servicing & MOT',
+    body: 'Routine through to major servicing, plus MOT work.',
+  },
+  {
+    icon: 'engine',
+    title: 'Repairs & Diagnostics',
+    body: 'Hard starting, rough running, electrical faults and leaks.',
+  },
+  {
+    icon: 'box',
+    title: 'Used & Rare Parts',
+    body: 'Engines, electrics, interiors, panels and the trim nobody keeps.',
+  },
+  {
+    icon: 'restore',
+    title: 'Full Overhauls',
+    body: 'Colour changes, interior swaps and complete rebuilds.',
+  },
+  {
+    icon: 'sunroof',
+    title: 'Sunroofs & Interiors',
+    body: 'Sunroof repair, leather re-trims, door cards, curtains and glass.',
+  },
+  {
+    icon: 'handshake',
+    title: 'Buying & Selling',
+    body: 'Complete cars come up through the workshop from time to time.',
+  },
+]
+
+export const about = {
+  eyebrow: 'About Us',
+  title: 'The Kingers W126 Club',
+  body: [
+    'We are a group of Mercedes-Benz W126 owners, enthusiasts and specialists based in the West Midlands.',
+    'The workshop deals in one car and one car only — repairs, servicing, interiors and full overhauls, alongside a yard of used parts from every model in the range. The club is the people around it.',
+  ],
+  quote: 'We only deal with W126.',
+}
+
+/**
+ * Event dates are NOT confirmed — the research found none. These render as
+ * "Date TBC" until the client supplies real ones.
+ */
+export const events = [
+  { title: 'Club Meet', place: 'West Midlands', date: null },
+  { title: 'Classic Car Show', place: 'To be announced', date: null },
+  { title: 'Annual Gathering', place: 'West Midlands', date: null },
 ]
 
 export const partsCategories = [
-  {
-    name: 'Engines & Drivetrain',
-    spec: 'Units and ancillaries from across the range',
-    meta: '300 — 560',
-  },
-  {
-    name: 'Electrics',
-    spec: 'Looms, modules, switchgear, lighting',
-    meta: 'SE · SEL · SEC',
-  },
-  {
-    name: 'Interiors',
-    spec: 'Complete interiors, door cards, curtains, glass',
-    meta: 'Leather & Velour',
-  },
-  {
-    name: 'Body & Trim',
-    spec: 'Panels, mouldings, boomerang trim, side repeaters',
-    meta: 'Rare Trim Held',
-  },
-]
-
-/** Facts about the chassis itself, not claims about the business. */
-export const chassisTimeline = [
-  {
-    year: '1979',
-    title: 'The W126 Arrives',
-    body: 'Mercedes-Benz replaces the W116 with the most aerodynamic saloon of its generation — the S-Class that defined the decade.',
-  },
-  {
-    year: '1981',
-    title: 'The SEC Coupé',
-    body: 'The pillarless C126 coupé joins the range, sharing the saloon running gear under a shorter, lower body.',
-  },
-  {
-    year: '1985',
-    title: 'The Facelift',
-    body: 'Revised engines and bodywork bring the 260, 300, 420 and 560 badges, and the smoothed bumpers and skirts of the later cars.',
-  },
-  {
-    year: '1991',
-    title: 'End of the Line',
-    body: 'Production closes after twelve years. Every surviving car now depends on specialists and the parts they hold.',
-  },
+  { name: 'Engines & Drivetrain', spec: 'Units and ancillaries across the range', meta: '300 — 560' },
+  { name: 'Electrics', spec: 'Looms, modules, switchgear, lighting', meta: 'SE · SEL · SEC' },
+  { name: 'Interiors', spec: 'Complete interiors, door cards, curtains, glass', meta: 'Leather & Velour' },
+  { name: 'Body & Trim', spec: 'Panels, mouldings, boomerang trim, side repeaters', meta: 'Rare Trim Held' },
 ]

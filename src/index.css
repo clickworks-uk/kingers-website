@@ -35,23 +35,25 @@
 
 
 @theme {
-  --color-ink: #0a0a0a;
-  --color-carbon: #141414;
-  --color-graphite: #1c1c1c;
-  --color-steel: #2a2a2a;
-  --color-silver: #a0a0a0;
-  --color-crimson: #c8102e;
-  --color-crimson-deep: #9c0c24;
+  /* Deep navy ground, Mercedes-blue accent */
+  --color-ink: #050b16;
+  --color-navy: #0a1628;
+  --color-carbon: #0b1726;
+  --color-panel: #0e1c32;
+  --color-graphite: #122440;
+  --color-steel: #1b2e4d;
+  --color-silver: #9fb3c8;
+  --color-azure: #2f80ed;
+  --color-azure-bright: #4fa3ff;
+  --color-crimson: #2f80ed;
 
   --font-display: "DIN", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "DIN", ui-sans-serif, system-ui, -apple-system, sans-serif;
-
-  --radius-none: 0px;
 }
 
 @layer base {
   * {
-    @apply border-white/10;
+    @apply border-steel/60;
   }
 
   html {
@@ -65,12 +67,12 @@
   }
 
   ::selection {
-    background: var(--color-crimson);
+    background: var(--color-azure);
     color: #fff;
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-crimson);
+    outline: 2px solid var(--color-azure-bright);
     outline-offset: 3px;
   }
 
@@ -89,8 +91,13 @@
 
 /* Design-system primitives — declared as real utilities so they compose with @apply */
 @utility display {
-  @apply font-display font-black uppercase leading-[0.95];
-  letter-spacing: 0.06em;
+  @apply font-display font-black leading-[1.08];
+  letter-spacing: 0.01em;
+}
+
+@utility display-caps {
+  @apply font-display font-black uppercase leading-[1.05];
+  letter-spacing: 0.05em;
 }
 
 @utility eyebrow {
@@ -105,19 +112,27 @@
 
 /* Sharp rectangular buttons — no rounded corners anywhere */
 @utility btn {
-  @apply label inline-flex items-center justify-center gap-2.5 px-7 py-4 transition-all duration-300 ease-out;
+  @apply inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 font-sans text-[12px] font-medium tracking-[0.04em] transition-all duration-300 ease-out;
 }
 
 @utility btn-solid {
-  @apply btn bg-white text-ink hover:bg-crimson hover:text-white;
+  @apply btn bg-azure text-white hover:bg-azure-bright;
 }
 
 @utility btn-outline {
-  @apply btn border border-white/70 text-white hover:border-white hover:bg-white hover:text-ink;
+  @apply btn border border-azure/60 bg-navy/60 text-white hover:border-azure hover:bg-azure/15;
 }
 
 @utility btn-ghost {
-  @apply btn border border-white/25 text-white hover:border-crimson hover:text-crimson;
+  @apply btn bg-white text-navy hover:bg-azure hover:text-white;
+}
+
+@utility card {
+  @apply rounded-xl border border-steel/70 bg-panel/80 transition-colors duration-300;
+}
+
+@utility card-hover {
+  @apply card hover:border-azure/60;
 }
 
 @layer utilities {
@@ -155,11 +170,11 @@
   height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0a0a0a;
+  background: #050b16;
 }
 ::-webkit-scrollbar-thumb {
-  background: #2a2a2a;
+  background: #1b2e4d;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-crimson);
+  background: var(--color-azure);
 }

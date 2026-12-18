@@ -1,5 +1,5 @@
-/** The Kingers W126 Club lockup — crown mark plus wordmark, white on dark. */
-export default function Logo({ className = 'h-8 sm:h-9' }) {
+/** The Kingers wordmark — crown lockup, white on dark. */
+export default function Logo({ className = 'h-9' }) {
   return (
     <img
       src="/kingers-logo.png"

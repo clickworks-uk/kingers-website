@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowRight, Check, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, Check, MapPin, Phone, Mail } from 'lucide-react'
 import { InstagramMark } from './SocialIcons'
 import Figure from './Figure'
 import { images, business } from '../data/content'
@@ -14,20 +14,20 @@ export default function Contact() {
   const [sent, setSent] = useState(false)
 
   return (
-    <section id="contact" className="group relative border-t border-white/10 bg-ink">
+    <section id="contact" className="group relative border-t border-steel/60 bg-navy">
       <div className="mx-auto grid max-w-[1800px] lg:grid-cols-2">
         <Figure
           src={images.contact}
           alt="Mercedes-Benz W126 interior"
           tone="heavy"
-          className="aspect-16/11 w-full lg:aspect-auto lg:min-h-[44rem]"
-          overlay="bg-gradient-to-t from-ink via-ink/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-ink/70"
+          className="aspect-16/11 w-full lg:aspect-auto lg:min-h-[42rem]"
+          overlay="bg-gradient-to-t from-navy via-navy/20 to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-navy/80"
           sizes="(min-width: 1024px) 50vw, 100vw"
         />
 
         <div className="reveal flex flex-col justify-center px-6 py-16 sm:px-10 sm:py-20 lg:px-16 xl:px-24">
-          <p className="eyebrow">Contact</p>
-          <h2 className="display mt-5 text-[clamp(1.6rem,4.2vw,2.75rem)] text-balance">
+          <p className="font-sans text-[11px] uppercase tracking-[0.3em] text-azure-bright">Contact</p>
+          <h2 className="display mt-5 text-[clamp(1.6rem,3.4vw,2.5rem)] text-white">
             Tell Us the Car
           </h2>
           <p className="mt-6 max-w-md text-pretty text-sm leading-relaxed text-silver sm:text-base">
@@ -38,12 +38,12 @@ export default function Contact() {
           {/* Phone first — it is how this business actually runs */}
           <a
             href={business.phoneHref}
-            className="mt-8 flex max-w-md items-center justify-between gap-4 border border-white/15 bg-carbon px-6 py-5 transition-colors duration-300 hover:border-crimson"
+            className="card mt-8 flex max-w-md items-center justify-between gap-4 px-6 py-5 hover:border-azure"
           >
             <span className="flex items-center gap-4">
-              <Phone className="size-5 shrink-0 text-crimson" strokeWidth={1.5} />
+              <Phone className="size-5 shrink-0 text-azure-bright" strokeWidth={1.5} />
               <span>
-                <span className="label block text-white/40">Call the Workshop</span>
+                <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-white/40">Call the Workshop</span>
                 <span className="display mt-1.5 block text-base text-white sm:text-lg">
                   {business.phoneDisplay}
                 </span>
@@ -53,8 +53,8 @@ export default function Contact() {
           </a>
 
           {sent ? (
-            <div className="mt-6 flex max-w-md items-center gap-4 border border-crimson/60 bg-crimson/5 px-6 py-6">
-              <Check className="size-5 shrink-0 text-crimson" strokeWidth={2} />
+            <div className="mt-6 flex max-w-md items-center gap-4 rounded-xl border border-azure/60 bg-azure/10 px-6 py-6">
+              <Check className="size-5 shrink-0 text-azure-bright" strokeWidth={2} />
               <p className="text-sm leading-relaxed text-white">
                 Thanks — we will come back to you. For anything urgent, call the
                 number above.
@@ -71,20 +71,20 @@ export default function Contact() {
               <div className="flex flex-col gap-5">
                 {fields.map((field) => (
                   <label key={field.name} className="block">
-                    <span className="label block text-silver">{field.label}</span>
+                    <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-silver">{field.label}</span>
                     <input
                       required
                       type={field.type}
                       name={field.name}
                       autoComplete={field.autoComplete}
                       placeholder={field.placeholder}
-                      className="mt-3 w-full border border-white/15 bg-carbon px-4 py-3.5 text-sm text-white placeholder:text-white/25 transition-colors duration-300 focus:border-crimson focus:outline-none"
+                      className="mt-3 w-full rounded-lg border border-steel bg-ink/70 px-4 py-3.5 text-sm text-white placeholder:text-white/25 transition-colors duration-300 focus:border-azure focus:outline-none"
                     />
                   </label>
                 ))}
 
                 <label className="block">
-                  <span className="label block text-silver">
+                  <span className="font-sans text-[11px] uppercase tracking-[0.18em] text-silver">
                     Job or Part Needed
                   </span>
                   <textarea
@@ -92,7 +92,7 @@ export default function Contact() {
                     name="details"
                     rows={4}
                     placeholder="Sunroof not closing — or — nearside front wing, 560 SEC…"
-                    className="mt-3 w-full resize-none border border-white/15 bg-carbon px-4 py-3.5 text-sm text-white placeholder:text-white/25 transition-colors duration-300 focus:border-crimson focus:outline-none"
+                    className="mt-3 w-full resize-none rounded-lg border border-steel bg-ink/70 px-4 py-3.5 text-sm text-white placeholder:text-white/25 transition-colors duration-300 focus:border-azure focus:outline-none"
                   />
                 </label>
               </div>
@@ -104,20 +104,34 @@ export default function Contact() {
             </form>
           )}
 
-          <dl className="mt-14 grid max-w-md gap-px border-t border-white/10 pt-10">
+          <dl className="mt-14 grid max-w-md gap-px border-t border-steel/60 pt-10">
             <div className="flex items-start gap-4 py-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-crimson" strokeWidth={1.5} />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-azure-bright" strokeWidth={1.5} />
               <div>
-                <dt className="label text-white/40">Workshop</dt>
+                <dt className="font-sans text-[11px] uppercase tracking-[0.18em] text-white/40">Workshop</dt>
                 <dd className="mt-1.5 text-sm text-silver">
-                  {business.city} — collection and viewing by arrangement
+                  {business.region} — collection and viewing by arrangement
                 </dd>
               </div>
             </div>
             <div className="flex items-start gap-4 py-3">
-              <InstagramMark className="mt-0.5 size-4 shrink-0 text-crimson" />
+              <Mail className="mt-0.5 size-4 shrink-0 text-azure-bright" strokeWidth={1.5} />
               <div>
-                <dt className="label text-white/40">Instagram</dt>
+                <dt className="font-sans text-[11px] uppercase tracking-[0.18em] text-white/40">Email</dt>
+                <dd className="mt-1.5 text-sm text-silver">
+                  <a
+                    href={`mailto:${business.email}`}
+                    className="transition-colors duration-300 hover:text-white"
+                  >
+                    {business.email}
+                  </a>
+                </dd>
+              </div>
+            </div>
+            <div className="flex items-start gap-4 py-3">
+              <InstagramMark className="mt-0.5 size-4 shrink-0 text-azure-bright" />
+              <div>
+                <dt className="font-sans text-[11px] uppercase tracking-[0.18em] text-white/40">Instagram</dt>
                 <dd className="mt-1.5 text-sm text-silver">
                   <a
                     href={business.instagramHref}

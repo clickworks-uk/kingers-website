@@ -1,11 +1,12 @@
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
-import Lineup from './components/Lineup'
-import Services from './components/Services'
-import StatBar from './components/StatBar'
-import Shop from './components/Shop'
-import CarsForSale from './components/CarsForSale'
-import Heritage from './components/Heritage'
+import FeatureRow from './components/FeatureRow'
+import About from './components/About'
+import ServicesGrid from './components/ServicesGrid'
+import Gallery from './components/Gallery'
+import Events from './components/Events'
+import Parts from './components/Parts'
+import JoinBand from './components/JoinBand'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { useReveal } from './hooks/useReveal'
@@ -18,12 +19,13 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <Lineup />
-        <Services />
-        <StatBar />
-        <Shop />
-        <CarsForSale />
-        <Heritage />
+        <FeatureRow />
+        <About />
+        <ServicesGrid />
+        <Gallery />
+        <Events />
+        <Parts />
+        <JoinBand />
         <Contact />
       </main>
       <Footer />

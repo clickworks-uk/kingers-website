@@ -1,18 +1,17 @@
-# Kingers W126
+# Kingers W126 Club
 
-Marketing site for Kingers W126 — a Birmingham workshop dealing in one car, the
-Mercedes-Benz W126 S-Class: repairs, servicing and MOT work, sunroofs, interiors,
-colour-coding and full overhauls, plus a large used-parts operation breaking every
-model in the range and posting UK-wide.
+Site for the Kingers W126 Club — Mercedes-Benz W126 enthusiasts and specialists
+in the West Midlands. Servicing, repairs, interiors and full overhauls, a large
+used-parts operation breaking every model in the range, and the club around it.
 
-Copy is drawn from the client research of 17 Dec 2026 (Instagram `@kingers_w126_`
-and a public parts listing). Anything that research did not evidence is left out
-rather than invented — the open questions are listed below.
+Structure and styling follow the client's design mock: deep navy ground
+(`#050B16` / `#0A1628`), Mercedes-blue accent (`#2F80ED`), rounded cards and
+pill buttons, a five-up feature strip under the hero, then About, Services,
+Gallery, Events, Parts, a membership band and Contact.
 
-Dark, full-bleed, high-contrast: matte black (`#0A0A0A`) and charcoal (`#141414`)
-grounds, white primary type, muted silver secondary, and a single crimson accent
-(`#C8102E`). Wide-tracked uppercase display type set in DIN throughout.
-No rounded corners anywhere, and every section fades in on scroll.
+Copy is drawn from the client research of 17 Dec 2026 (Instagram
+`@kingers_w126_` and a public parts listing). Anything neither that research
+nor the mock evidenced is left out rather than invented.
 
 ## Stack
 
@@ -49,27 +48,41 @@ npm run lint
 ```
 src/
   App.jsx                 section order for the single page
-  index.css               DIN @font-face, theme tokens, .display/.label/.btn-* utilities
-  data/content.js         all copy, contact details and image URLs — edit the site from here
+  index.css               DIN @font-face, navy theme tokens, card/button utilities
+  data/content.js         all copy, contact details and image URLs
   hooks/useReveal.js      one IntersectionObserver for every .reveal element
-  hooks/useScrolled.js    drives the transparent → solid nav transition
+  hooks/useScrolled.js    drives the nav background on scroll
   components/
-    Navbar.jsx            hamburger left, centred logo, call + Instagram right;
-                          full-screen menu at every width
-    Hero.jsx              100svh hero with layered scrims
-    Lineup.jsx            "The Range" — SEC, SEL and SE cards
-    Services.jsx          workshop / parts / overhaul split rows
-    StatBar.jsx           four-up stat strip
-    Shop.jsx              used-parts categories
-    CarsForSale.jsx       complete-cars band
-    Heritage.jsx          about the business, then the W126 chassis timeline
+    Navbar.jsx            logo, horizontal links, socials, Join The Club
+    Hero.jsx              centred lockup, side kickers, call to action
+    FeatureRow.jsx        five-up icon strip
+    About.jsx             two images, copy and pull quote
+    ServicesGrid.jsx      six service cards
+    Gallery.jsx           scrolling image rail with arrow controls
+    Events.jsx            meets list — dates render TBC until confirmed
+    Parts.jsx             used-parts categories
+    JoinBand.jsx          membership call to action
     Contact.jsx           click-to-call plus enquiry form
-    Footer.jsx            phone, link columns, Instagram
+    Footer.jsx            lockup, links, socials, contact details
     Figure.jsx            image with hover zoom, tone grading, load fallback
-    Logo.jsx              crown + wordmark lockup
-    SectionHeading.jsx    shared eyebrow/title/rule/lede block
-    SocialIcons.jsx       hand-drawn Instagram mark (lucide dropped its brand set)
+    Logo.jsx              crown wordmark
+    SocialIcons.jsx       hand-drawn brand marks (lucide dropped its brand set)
 ```
+
+## Differences from the mock
+
+- **Logo.** The mock shows a three-pointed-star lockup with a serif wordmark.
+  The site uses the crown lockup the client supplied, since that is the artwork
+  we hold — and a Mercedes-Benz star carries trademark considerations for a
+  club. Swap `public/kingers-logo.png` if they have the other mark.
+- **Headings** are set in DIN, per the client's instruction that everything but
+  the logo use it. The mock's headings are a serif; adding one would mean a
+  second licensed family.
+- **Events** in the mock carry specific dates (12 Apr, 24 May, 14 Jun). None
+  were evidenced, so each entry renders "TBC" until the club supplies real
+  dates — set `date: { day, month }` in `events` in `src/data/content.js`.
+- **Facebook and YouTube** icons point at the club Instagram, as no accounts on
+  those platforms were found.
 
 ## Still to confirm with the client
 
@@ -80,7 +93,9 @@ an answer before launch:
   appointment only. The site currently says "Birmingham — collection and viewing
   by arrangement".
 - **Opening hours** — omitted entirely rather than guessed.
-- **Email and WhatsApp** — only the phone number and Instagram are published.
+- **Email.** `info@kingersw126club.co.uk` is published because the client's mock
+  shows it — confirm the mailbox exists before launch.
+- **WhatsApp** — not published, as the number was not confirmed.
 - **Delivery terms**: UK only or international, and postage pricing. The site says
   "posted UK-wide", which the research supports.
 - **"Thousands of parts in stock"** is the client's own public wording and is used

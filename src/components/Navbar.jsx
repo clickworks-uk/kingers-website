@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
-import { Menu, X, Plus } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 import Logo from './Logo'
+import { InstagramMark, YoutubeMark, FacebookMark } from './SocialIcons'
 import { navLinks, business } from '../data/content'
 import { useScrolled } from '../hooks/useScrolled'
 
@@ -8,7 +9,6 @@ export default function Navbar() {
   const scrolled = useScrolled(24)
   const [open, setOpen] = useState(false)
 
-  // Lock the page behind the overlay, and let Escape close it.
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
     const onKey = (e) => e.key === 'Escape' && setOpen(false)
@@ -20,130 +20,110 @@ export default function Navbar() {
   }, [open])
 
   return (
-    <>
-      <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out ${
-          scrolled && !open
-            ? 'border-b border-white/10 bg-ink/95 backdrop-blur-md'
-            : 'border-b border-transparent bg-transparent'
-        }`}
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-out ${
+        scrolled || open
+          ? 'border-b border-steel/70 bg-ink/95 backdrop-blur-md'
+          : 'border-b border-transparent bg-ink/40 backdrop-blur-sm'
+      }`}
+    >
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex max-w-[1600px] items-center justify-between gap-6 px-5 py-3.5 sm:px-8"
       >
-        <nav
-          aria-label="Primary"
-          className={`mx-auto grid max-w-[1800px] grid-cols-[1fr_auto_1fr] items-center px-5 transition-all duration-500 sm:px-8 ${
-            scrolled ? 'py-4' : 'py-5 lg:py-7'
-          }`}
+        <a
+          href="#top"
+          aria-label={`${business.name} — home`}
+          className="shrink-0 transition-opacity duration-300 hover:opacity-80"
         >
-          {/* Left — menu */}
-          <div className="flex justify-start">
-            <button
-              type="button"
-              onClick={() => setOpen((v) => !v)}
-              aria-expanded={open}
-              aria-controls="site-menu"
-              className={`group flex items-center py-2 transition-colors duration-300 hover:text-crimson ${
-                open ? 'text-ink' : 'text-white'
-              }`}
-            >
-              {open ? (
-                <X className="size-6" strokeWidth={1.5} />
-              ) : (
-                <Menu className="size-6" strokeWidth={1.5} />
-              )}
-            </button>
+          <Logo className="h-9 sm:h-11" />
+        </a>
+
+        {/* Desktop links */}
+        <ul className="hidden items-center gap-7 lg:flex xl:gap-9">
+          {navLinks.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                className="group relative block py-1 font-sans text-[13px] text-silver transition-colors duration-300 hover:text-white"
+              >
+                {link.label}
+                <span className="absolute -bottom-0.5 left-0 h-px w-0 bg-azure-bright transition-all duration-300 group-hover:w-full" />
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <div className="flex items-center gap-4 sm:gap-5">
+          <div className="hidden items-center gap-4 md:flex">
+            {[
+              { Icon: FacebookMark, label: 'Facebook', href: business.clubInstagramHref },
+              { Icon: InstagramMark, label: 'Instagram', href: business.instagramHref },
+              { Icon: YoutubeMark, label: 'YouTube', href: business.clubInstagramHref },
+            ].map(({ Icon, label, href }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer noopener"
+                aria-label={label}
+                className="text-silver transition-colors duration-300 hover:text-azure-bright"
+              >
+                <Icon className="size-4" />
+              </a>
+            ))}
           </div>
 
-          {/* Centre — wordmark */}
-          <a
-            href="#top"
-            aria-label="Kingers W126 — home"
-            onClick={() => setOpen(false)}
-            className={`justify-self-center transition-opacity duration-300 hover:opacity-70 ${
-              open ? 'hidden lg:block' : 'block'
-            }`}
-          >
-            <Logo
-              className={`transition-all duration-500 ${
-                scrolled ? 'h-7 sm:h-8' : 'h-8 sm:h-10'
-              }`}
-            />
+          <a href="#contact" className="btn-solid hidden px-6 py-2.5 sm:inline-flex">
+            Join The Club
           </a>
 
-          {/* Right — intentionally empty, so the wordmark holds the centre */}
-          <div aria-hidden="true" />
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? 'Close menu' : 'Open menu'}
+            className="flex size-10 items-center justify-center text-white transition-colors duration-300 hover:text-azure-bright lg:hidden"
+          >
+            {open ? <X className="size-6" strokeWidth={1.5} /> : <Menu className="size-6" strokeWidth={1.5} />}
+          </button>
+        </div>
+      </nav>
 
-        </nav>
-      </header>
-
-      {/* Scrim — the page stays visible behind the panel */}
-      <button
-        type="button"
-        tabIndex={-1}
-        aria-hidden="true"
-        onClick={() => setOpen(false)}
-        className={`fixed inset-0 z-30 bg-ink/60 transition-opacity duration-500 ${
-          open ? 'opacity-100' : 'pointer-events-none opacity-0'
-        }`}
-      />
-
-      {/* Menu panel */}
+      {/* Mobile menu */}
       <div
         id="site-menu"
         aria-hidden={!open}
-        className={`fixed inset-y-0 left-0 z-40 flex w-[min(88vw,26rem)] flex-col bg-white transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          open ? 'translate-x-0' : '-translate-x-full'
+        className={`overflow-hidden border-t border-steel/70 bg-ink transition-[max-height,opacity,visibility] duration-500 ease-out lg:hidden ${
+          open ? 'visible max-h-[80vh] opacity-100' : 'invisible max-h-0 opacity-0'
         }`}
       >
-        <nav aria-label="Menu" className="flex-1 overflow-y-auto px-8 pt-28 sm:px-10 sm:pt-32">
-          <ul>
-            {navLinks.map((link, i) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  tabIndex={open ? 0 : -1}
-                  style={{ transitionDelay: open ? `${160 + i * 45}ms` : '0ms' }}
-                  className={`group flex items-center justify-between py-3.5 font-display text-base font-black uppercase tracking-[0.12em] text-ink transition-all duration-500 ease-out hover:text-crimson sm:text-lg ${
-                    open ? 'translate-x-0 opacity-100' : '-translate-x-3 opacity-0'
-                  }`}
-                >
-                  {link.label}
-                  <Plus
-                    className="size-4 text-ink/30 transition-colors duration-300 group-hover:text-crimson"
-                    strokeWidth={2}
-                  />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        {/* Pinned to the foot of the panel */}
-        <div className="border-t border-ink/10 px-8 py-8 sm:px-10">
-          <p className="label text-ink/40">Call the Workshop</p>
+        <ul className="flex flex-col px-5 py-2 sm:px-8">
+          {navLinks.map((link) => (
+            <li key={link.href} className="border-b border-steel/50 last:border-0">
+              <a
+                href={link.href}
+                onClick={() => setOpen(false)}
+                tabIndex={open ? 0 : -1}
+                className="block py-4 font-sans text-sm text-white transition-colors duration-300 hover:text-azure-bright"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div className="px-5 pb-7 pt-4 sm:px-8">
           <a
-            href={business.phoneHref}
+            href="#contact"
+            onClick={() => setOpen(false)}
             tabIndex={open ? 0 : -1}
-            className="display mt-3 block text-lg text-ink transition-colors duration-300 hover:text-crimson sm:text-xl"
+            className="btn-solid w-full"
           >
-            {business.phoneDisplay}
+            Join The Club
           </a>
-
-          <div className="mt-6 flex items-center justify-between">
-            <a
-              href={business.instagramHref}
-              target="_blank"
-              rel="noreferrer noopener"
-              tabIndex={open ? 0 : -1}
-              className="label text-ink/60 transition-colors duration-300 hover:text-crimson"
-            >
-              {business.instagram}
-            </a>
-            <span className="label text-ink/40">{business.city}</span>
-          </div>
         </div>
       </div>
-
-    </>
+    </header>
   )
 }
